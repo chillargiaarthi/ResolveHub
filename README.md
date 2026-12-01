@@ -190,4 +190,4 @@ To refresh the report using your own database, configure the PostgreSQL data sou
 
 ---
 
-\<div align="center">   \<sub>ResolveHub © 2026. Built with Java, Spring Boot, React, PostgreSQL, and Microsoft Power BI. Fictional Starbucks demonstration for academic and technical evaluation.\</sub> \</div>
+
