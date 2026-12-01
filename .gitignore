@@ -1,0 +1,30 @@
+# Root Git Ignore
+.env
+.env.local
+*.log
+
+# Maven & Java
+backend/target/
+backend/.mvn/
+backend/*.iml
+backend/.settings/
+backend/.project
+backend/.classpath
+
+# Node & Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/*.log
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnpm-debug.log*
+
+# IDE & OS
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

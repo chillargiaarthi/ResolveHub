@@ -1,0 +1,72 @@
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  config:
+    import: optional:file:../.env[.properties]
+
+  application:
+    name: resolvehub-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${SPRING_DATASOURCE_HIKARI_MAX_POOL_SIZE:10}
+      minimum-idle: ${SPRING_DATASOURCE_HIKARI_MIN_IDLE:2}
+      idle-timeout: ${SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT:300000}
+      connection-timeout: ${SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT:20000}
+      max-lifetime: 1800000
+      keepalive-time: 60000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+    validate-on-migrate: true
+
+# Custom Application Security & Bootstrap Configuration
+app:
+  jwt:
+    secret: ${JWT_SECRET:dGhpcy1pcy1hLXN1cGVyLXNlY3JldC1qd3Qta2V5LTMyLWNoYXJhY3RlcnMtbWluaW11bQ==}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+  admin:
+    email: ${ADMIN_EMAIL:admin@demo.resolvehub.com}
+    default-password: ${ADMIN_DEFAULT_PASSWORD:Password123!}
+    full-name: ${ADMIN_FULL_NAME:Marcus Vance (Lead Operations Admin)}
+    phone: ${ADMIN_PHONE:+1-555-0100}
+
+  demo:
+    enabled: ${APP_DEMO_ENABLED:true}
+    company-name: "Starbucks"
+    default-password: ${APP_DEMO_PASSWORD:Password123!}
+
+logging:
+  level:
+    root: INFO
+    com.resolvehub: DEBUG
+    org.springframework.security: INFO
+    org.flywaydb: INFO

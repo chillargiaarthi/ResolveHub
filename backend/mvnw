@@ -1,0 +1,23 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Maven Wrapper Unix Script
+# ----------------------------------------------------------------------------
+set -e
+
+[ -z "$JAVA_HOME" ] && JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(which javac || which java)")")")"
+if [ ! -d "$JAVA_HOME" ]; then
+    echo "Error: JAVA_HOME is not set and could not be detected." >&2
+    exit 1
+fi
+JAVACMD="$JAVA_HOME/bin/java"
+
+DIRNAME="$(dirname "$0")"
+WRAPPER_JAR="$DIRNAME/.mvn/wrapper/maven-wrapper.jar"
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+    echo "Downloading Maven Wrapper..."
+    mkdir -p "$DIRNAME/.mvn/wrapper"
+    curl -fsSL https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.3.2/maven-wrapper-3.3.2.jar -o "$WRAPPER_JAR"
+fi
+
+exec "$JAVACMD" $MAVEN_OPTS "-Dmaven.multiModuleProjectDirectory=$DIRNAME" -classpath "$WRAPPER_JAR" org.apache.maven.wrapper.MavenWrapperMain "$@"

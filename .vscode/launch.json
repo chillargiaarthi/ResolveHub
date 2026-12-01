@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot - ResolveHubApplication",
+      "request": "launch",
+      "mainClass": "com.resolvehub.ResolveHubApplication",
+      "projectName": "backend",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}
